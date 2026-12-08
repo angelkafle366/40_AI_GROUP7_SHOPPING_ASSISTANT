@@ -363,6 +363,60 @@
 
 </section>
 
+
+<!-- SPRINT 2 - MULTI-REQUIREMENT MATCHING -->
+<section class="matching-section" id="product-matching">
+
+    <div class="matching-heading">
+        <span class="section-label">SMART PRODUCT SEARCH</span>
+        <h2>Find Your Perfect Match</h2>
+        <p>Choose your requirements and discover products that match them.</p>
+    </div>
+
+    <div class="matching-container">
+
+        <div class="matching-filter">
+            <label for="match-category">Product Category</label>
+            <select id="match-category">
+                <option value="all">All Categories</option>
+                <option value="electronics">Electronics</option>
+                <option value="fashion">Fashion</option>
+                <option value="accessories">Accessories</option>
+            </select>
+
+            <label for="match-budget">Maximum Budget</label>
+            <select id="match-budget">
+                <option value="all">Any Budget</option>
+                <option value="1000">Under NPR 1,000</option>
+                <option value="2000">Under NPR 2,000</option>
+                <option value="3000">Under NPR 3,000</option>
+                <option value="5000">Under NPR 5,000</option>
+            </select>
+
+            <label for="match-preference">Your Preference</label>
+            <select id="match-preference">
+                <option value="all">Any Preference</option>
+                <option value="wireless">Wireless</option>
+                <option value="portable">Portable</option>
+                <option value="study">Study Friendly</option>
+            </select>
+
+            <button type="button" id="match-products-btn">
+                Find Matching Products
+            </button>
+        </div>
+
+        <div class="matching-results" id="matching-results">
+            <div class="matching-placeholder">
+                <span>🛍️</span>
+                <h3>Your matches will appear here!</h3>
+                <p>Select your requirements to discover suitable products.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
 {% include "chatbot.html" %}
 
 {% endblock %}
