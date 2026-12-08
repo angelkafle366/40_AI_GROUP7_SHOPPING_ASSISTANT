@@ -69,4 +69,28 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
+
+    // 2. ADD TO CART
+
+    let cart = [];
+
+    const addButtons = document.querySelectorAll(".add-cart-btn");
+
+    addButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const productName = button.dataset.product;
+
+            cart.push(productName);
+
+            button.textContent = "Added ✓";
+            button.classList.add("added");
+
+            alert(productName + " added to your demo cart!");
+
+        });
+
+    });
+
 });
