@@ -350,3 +350,99 @@ document.addEventListener("DOMContentLoaded", function () {
     filterProducts();
 
 });
+
+
+// SPRINT 2 - MULTI-REQUIREMENT MATCHING
+
+const matchButton = document.getElementById("match-products-btn");
+
+if (matchButton) {
+    matchButton.addEventListener("click", function () {
+
+        const category = document.getElementById("match-category").value;
+        const budget = document.getElementById("match-budget").value;
+        const preference = document.getElementById("match-preference").value;
+
+        const resultsContainer = document.getElementById("matching-results");
+
+        const products = document.querySelectorAll(".product-card");
+
+        const matchedProducts = [];
+
+        products.forEach(function (product) {
+
+            const productCategory = product.dataset.category.toLowerCase();
+            const productText = product.textContent.toLowerCase();
+
+            const priceElement = product.querySelector(".product-bottom strong");
+
+            const price = priceElement
+                ? Number(priceElement.textContent.replace(/[^0-9.]/g, ""))
+                : 0;
+
+            let categoryMatch =
+                category === "all" || productCategory === category;
+
+            let budgetMatch =
+                budget === "all" || price <= Number(budget);
+
+            let preferenceMatch = true;
+
+            if (preference === "wireless") {
+                preferenceMatch = productText.includes("wireless");
+            }
+
+            if (preference === "portable") {
+                preferenceMatch =
+                    productText.includes("portable") ||
+                    productText.includes("bag") ||
+                    productText.includes("bottle");
+            }
+
+            if (preference === "study") {
+                preferenceMatch =
+                    productText.includes("study") ||
+                    productText.includes("student") ||
+                    productText.includes("laptop") ||
+                    productText.includes("notebook");
+            }
+
+            if (categoryMatch && budgetMatch && preferenceMatch) {
+                matchedProducts.push(product);
+            }
+
+        });
+
+        resultsContainer.innerHTML = "";
+
+        if (matchedProducts.length === 0) {
+            resultsContainer.innerHTML = `
+                <div class="matching-placeholder">
+                    <span>🔍</span>
+                    <h3>No matching products found</h3>
+                    <p>Try changing your budget or preferences.</p>
+                </div>
+            `;
+            return;
+        }
+
+        const heading = document.createElement("h3");
+        heading.textContent = matchedProducts.length + " Matching Products Found";
+        heading.style.color = "#172554";
+        heading.style.marginBottom = "20px";
+
+        resultsContainer.appendChild(heading);
+
+        matchedProducts.forEach(function (product) {
+
+            const card = product.cloneNode(true);
+
+            card.style.display = "block";
+            card.style.marginBottom = "15px";
+
+            resultsContainer.appendChild(card);
+
+        });
+
+    });
+}
