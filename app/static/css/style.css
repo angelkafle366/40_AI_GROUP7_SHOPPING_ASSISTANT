@@ -242,4 +242,142 @@ button {
     color: var(--primary);
 }
 
+/* =========================================
+   CHAT PREVIEW ON HOMEPAGE
+========================================= */
 
+.hero-visual {
+    position: relative;
+    padding: 15px;
+}
+
+.hero-card {
+    background: white;
+    border: 1px solid #e4ebf6;
+    border-radius: 20px;
+    padding: 23px;
+    box-shadow: 0 25px 60px rgba(30, 64, 120, 0.13);
+}
+
+.hero-card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.ai-avatar {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    background: var(--primary);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.hero-card-top h3 {
+    font-size: 15px;
+    color: var(--navy);
+}
+
+.online-status {
+    color: #16a36a;
+    font-size: 11px;
+}
+
+.chat-preview {
+    padding: 23px 0;
+}
+
+.preview-message {
+    max-width: 90%;
+    padding: 13px 15px;
+    border-radius: 12px;
+    font-size: 12px;
+    margin-bottom: 13px;
+}
+
+.user-preview {
+    background: var(--primary);
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 3px;
+}
+
+.bot-preview {
+    background: var(--light-blue);
+    color: var(--navy);
+    border-bottom-left-radius: 3px;
+}
+
+.preview-product {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fafcff;
+    border: 1px solid var(--border);
+    padding: 12px;
+    border-radius: 12px;
+}
+
+.preview-product-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 10px;
+    background: var(--light-blue);
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.preview-product strong {
+    font-size: 12px;
+}
+
+.preview-product p {
+    font-size: 11px;
+    color: var(--primary);
+}
+
+.preview-input {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.send-icon {
+    width: 28px;
+    height: 28px;
+    background: var(--primary);
+    color: white;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    font-size: 17px;
+}
+
+.floating-label {
+    position: absolute;
+    bottom: -5px;
+    left: -10px;
+    background: white;
+    padding: 12px 17px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.floating-label span {
+    color: var(--primary);
+}
