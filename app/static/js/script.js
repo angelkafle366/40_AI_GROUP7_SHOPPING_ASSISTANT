@@ -205,6 +205,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const products = Array.from(productCards);
 
+        // Remember the product category
+        if (text.includes("headphone") || text.includes("earbud")) {
+            window.kinzoContext.category = "electronics";
+        } else if (text.includes("shoe") || text.includes("sneaker")) {
+            window.kinzoContext.category = "fashion";
+        } else if (text.includes("backpack") || text.includes("bag")) {
+            window.kinzoContext.category = "accessories";
+        }
+
+        // Remember the budget
+        const contextBudget = text.match(/(?:under|below|less than)\s*(?:rs\.?|npr)?\s*([\d,]+)/i);
+
+        if (contextBudget) {
+            window.kinzoContext.budget = Number(
+                contextBudget[1].replace(/,/g, "")
+            );
+        }
+
         // Search for products under a budget
         const budgetMatch = text.match(/(?:under|below|less than)\s*(?:rs\.?|npr)?\s*([\d,]+)/i);
 
