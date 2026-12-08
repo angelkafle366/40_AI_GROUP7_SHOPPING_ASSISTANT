@@ -840,3 +840,119 @@ button {
         margin-right: 25px;
     }
 }
+
+@media (max-width: 600px) {
+
+    .nav-container {
+        padding: 13px 15px;
+        flex-wrap: wrap;
+        gap: 13px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .nav-shop-btn {
+        padding: 9px 12px;
+        font-size: 11px;
+    }
+
+    .hero {
+        padding: 60px 18px;
+    }
+
+    .hero-content h1 {
+        font-size: 40px;
+    }
+
+    .hero-note {
+        gap: 10px;
+        font-size: 10px;
+    }
+
+    .benefits,
+    .how-section {
+        padding: 60px 18px;
+    }
+
+    .benefit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2,
+    .how-content h2,
+    .cta-content h2 {
+        font-size: 28px;
+    }
+
+    .store-section {
+        padding: 45px 15px;
+    }
+
+    .store-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .product-image {
+        height: 140px;
+    }
+
+    .product-emoji {
+        font-size: 53px;
+    }
+
+    .product-info {
+        padding: 12px;
+    }
+
+    .product-info h3 {
+        font-size: 12px;
+    }
+
+    .product-info > p {
+        font-size: 10px;
+    }
+
+    .product-bottom {
+        flex-wrap: wrap;
+    }
+
+    .product-bottom strong {
+        font-size: 12px;
+    }
+
+    .store-ai-section {
+        margin: 10px 15px 50px;
+        padding: 28px 20px;
+    }
+
+    .store-ai-content h2 {
+        font-size: 23px;
+    }
+
+    .store-ai-icon {
+        display: none;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+}
