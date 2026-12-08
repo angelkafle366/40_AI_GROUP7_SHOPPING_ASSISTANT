@@ -223,9 +223,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
-        window.kinzoContext.category = "";
-        window.kinzoContext.product = "";
-        window.kinzoContext.budget = null;
+        if (typeof window.kinzoContext === "undefined") {
+            window.kinzoContext = {
+                category: "",
+                product: "",
+                budget: null
+            };
+        }
 
         const products = Array.from(productCards);
 
@@ -254,12 +258,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
         // Handle follow-up questions using previous context
+        console.log("KINZO CONTEXT:", window.kinzoContext);
+        console.log("KINZO MESSAGE:", text);
+        
         const isFollowUp =
             text.includes("what about") ||
             text.includes("which ones") ||
-            text.includes("show me") ||
             text.includes("those") ||
-            text.includes("ones");
+            /\bones\b/.test(text);
+
 
         if (isFollowUp && window.kinzoContext.category) {
             const category = window.kinzoContext.category;
@@ -288,6 +295,15 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
+        // Handle requests for cheap products
+        if (text.includes("cheap") && text.includes("backpack")) {
+            return "Our Everyday Backpack costs Rs. 1,899. It's a great affordable choice for college and everyday use!";
+        }
+
+        if (text.includes("cheap")) {
+            return "Looking for affordable products? Our Insulated Water Bottle (Rs. 899), Modern Desk Lamp (Rs. 1,299), and Classic Sunglasses (Rs. 1,499) are budget-friendly choices!";
+        }
+        
         // Search for products under a budget
         
         const budgetMatch = text.match(/(?:under|below|less than)\s*(?:rs\.?|npr)?\s*([\d,]+)/i);
