@@ -220,7 +220,12 @@ document.addEventListener("DOMContentLoaded", function () {
                 product: "",
                 budget: null
             };
+
         }
+
+        window.kinzoContext.category = "";
+        window.kinzoContext.product = "";
+        window.kinzoContext.budget = null;
 
         const products = Array.from(productCards);
 
