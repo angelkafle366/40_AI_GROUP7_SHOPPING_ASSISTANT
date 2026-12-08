@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}KINZO | Smart Shopping{% endblock %}</title>
+
+    <meta name="description" content="KINZO - Discover smarter. Shop better.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="/" class="logo">
+                <span class="logo-icon">K</span>
+                <span>KINZO<span class="logo-dot">.</span></span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="/">Home</a>
+                <a href="/store">Shop</a>
+                <a href="/products">Products</a>
+                <a href="/about">About</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="/store" class="nav-shop-btn">
+                    Explore Store
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Main Page Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <div class="footer-brand">
+                <a href="/" class="logo footer-logo">
+                    <span class="logo-icon">K</span>
+                    <span>KINZO<span class="logo-dot">.</span></span>
+                </a>
+
+                <p>Discover smarter. Shop better.</p>
+                <p class="footer-description">
+                    Your personal AI shopping assistant.
+                </p>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 KINZO. All rights reserved.</p>
+                <p>Smart shopping, made simple.</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Main JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+    {% block scripts %}{% endblock %}
+
+</body>
+</html>
