@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", function () {
 
     // 1. PRODUCT SEARCH AND CATEGORY FILTER
@@ -12,8 +11,6 @@ document.addEventListener("DOMContentLoaded", function () {
     let selectedCategory = "all";
 
     function filterProducts() {
-
-        if (!productCards.length) return;
 
         const searchText = searchInput
             ? searchInput.value.toLowerCase().trim()
@@ -50,12 +47,10 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-// Search products
     if (searchInput) {
         searchInput.addEventListener("input", filterProducts);
     }
 
-    // Filter by category
     categoryButtons.forEach(function (button) {
 
         button.addEventListener("click", function () {
@@ -73,55 +68,5 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
     });
-
-    // 2. ADD TO CART
-
-    let cart = [];
-
-    const addButtons = document.querySelectorAll(".add-cart-btn");
-
-    addButtons.forEach(function (button) {
-
-        button.addEventListener("click", function () {
-
-            const productName = button.dataset.product;
-
-            cart.push(productName);
-
-            button.textContent = "Added ✓";
-            button.classList.add("added");
-
-            alert(productName + " added to your demo cart!");
-
-        });
-
-    });
-    
-   // 3. CHATBOT BUTTON
-
-    const storeChatButton = document.getElementById("open-chat-store");
-
-    if (storeChatButton) {
-
-        storeChatButton.addEventListener("click", function (event) {
-
-            event.preventDefault();
-
-            const chatbot = document.getElementById("kinzo-chatbot");
-
-            if (chatbot) {
-                chatbot.classList.add("chatbot-open");
-            } else {
-                alert("KINZO AI chatbot will be available here soon!");
-            }
-
-        });
-
-    }
-
-
-    // 4. INITIAL PRODUCT COUNT
-
-    filterProducts();
 
 });
