@@ -223,7 +223,39 @@ document.addEventListener("DOMContentLoaded", function () {
             );
         }
 
-        // Search for products under a budget
+ // Handle follow-up questions using previous context
+const isFollowUp =
+    text.includes("what about") ||
+    text.includes("which ones") ||
+    text.includes("show me") ||
+    text.includes("those") ||
+    text.includes("ones");
+
+if (isFollowUp && window.kinzoContext.category) {
+    const category = window.kinzoContext.category;
+    const budget = window.kinzoContext.budget;
+
+    const matchingProducts = products.filter(function (card) {
+        const productCategory = card.dataset.category.toLowerCase();
+        const priceText = card.querySelector(".product-bottom strong").textContent;
+        const price = Number(priceText.replace(/[^\d]/g, ""));
+
+        return productCategory === category &&
+            (budget === null || price <= budget);
+    });
+
+    if (matchingProducts.length > 0) {
+        return "Based on your previous request, here are the products I found: " +
+            matchingProducts.map(card => card.querySelector("h3").textContent).join(", ") +
+            ". Would you like to know more about any of them?";
+    }
+
+    return "I remember your previous category and budget, but couldn't find a matching product. Would you like to increase your budget?";
+}
+
+
+// Search for products under a budget
+        
         const budgetMatch = text.match(/(?:under|below|less than)\s*(?:rs\.?|npr)?\s*([\d,]+)/i);
 
         if (budgetMatch) {
