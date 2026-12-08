@@ -1571,3 +1571,89 @@ button {
         grid-template-columns: 1fr;
     }
 }
+
+/* SPRINT 2 - COLD-START RECOMMENDATIONS */
+
+.coldstart-section {
+    padding: 60px 8%;
+    background: #ffffff;
+}
+
+.coldstart-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.coldstart-heading h2 {
+    font-size: 30px;
+    color: #172554;
+    margin: 12px 0;
+}
+
+.coldstart-heading p {
+    color: #64748b;
+    font-size: 15px;
+}
+
+.coldstart-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.coldstart-card {
+    background: #f4f7ff;
+    border: 1px solid #e0e9ff;
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.coldstart-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.coldstart-image {
+    font-size: 55px;
+    background: #e7efff;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 18px;
+}
+
+.coldstart-tag {
+    display: inline-block;
+    background: #dce8ff;
+    color: #2855c5;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+}
+
+.coldstart-card h3 {
+    color: #172554;
+    margin-bottom: 8px;
+}
+
+.coldstart-card p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.coldstart-card strong {
+    color: #2855c5;
+    font-size: 17px;
+}
+
+@media (max-width: 768px) {
+    .coldstart-grid {
+        grid-template-columns: 1fr;
+    }
+}
