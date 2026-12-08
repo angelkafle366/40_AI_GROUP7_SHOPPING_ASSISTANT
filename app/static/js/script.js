@@ -188,4 +188,103 @@ document.addEventListener("DOMContentLoaded", function () {
         chatMessages.scrollTop = chatMessages.scrollHeight;
     }
 
+
+    // 5. BASIC PRODUCT RECOMMENDATIONS
+
+    function getBotReply(message) {
+
+        const text = message.toLowerCase();
+
+        const products = Array.from(productCards);
+
+        // Search for products under a budget
+        const budgetMatch = text.match(/(?:under|below|less than)\s*(?:rs\.?|npr)?\s*([\d,]+)/i);
+
+        if (budgetMatch) {
+
+            const budget = Number(budgetMatch[1].replace(/,/g, ""));
+
+            const affordableProducts = products.filter(function (card) {
+
+                const priceText = card.querySelector(".product-bottom strong").textContent;
+                const price = Number(priceText.replace(/[^\d]/g, ""));
+
+                return price <= budget;
+
+            });
+
+            if (affordableProducts.length > 0) {
+
+                return "I found " + affordableProducts.length +
+                    " product(s) within your budget of Rs. " +
+                    budget.toLocaleString("en-IN") +
+                    ": " +
+                    affordableProducts.map(card =>
+                        card.querySelector("h3").textContent
+                    ).join(", ") +
+                    ". You can explore them in our product collection!";
+
+            }
+
+            return "Sorry, I couldn't find products within that budget. Would you like to try a higher budget?";
+        }
+
+
+        // Electronics
+        if (text.includes("electronic") || text.includes("headphone") ||
+            text.includes("watch") || text.includes("speaker")) {
+
+            return "Here are some electronics you can explore: Wireless Headphones (Rs. 3,499), Smart Watch (Rs. 4,999), and Bluetooth Speaker (Rs. 2,499). Which one interests you?";
+        }
+
+
+        // Fashion
+        if (text.includes("fashion") || text.includes("shoe") ||
+            text.includes("sneaker") || text.includes("sunglass")) {
+
+            return "You might like our Casual Sneakers (Rs. 2,799) or Classic Sunglasses (Rs. 1,499). Both are available in our Fashion collection!";
+        }
+
+
+        // College recommendations
+        if (text.includes("college") || text.includes("student") ||
+            text.includes("study")) {
+
+            return "For college, I'd recommend the Everyday Backpack (Rs. 1,899), Wireless Headphones (Rs. 3,499), or Modern Desk Lamp (Rs. 1,299). These could be useful for your daily routine!";
+        }
+
+
+        // Backpack
+        if (text.includes("backpack") || text.includes("bag")) {
+
+            return "Our Everyday Backpack costs Rs. 1,899. It's spacious and suitable for college and daily use!";
+        }
+
+
+        // Water bottle
+        if (text.includes("bottle") || text.includes("water")) {
+
+            return "Our Insulated Water Bottle costs Rs. 899. It's reusable and designed to keep drinks at the right temperature!";
+        }
+
+
+        // Greetings
+        if (text.includes("hello") || text.includes("hi") ||
+            text.includes("hey")) {
+
+            return "Hey there! 👋 Welcome to KINZO. Tell me your budget, preferred category, or what you're looking for, and I'll help you find a product!";
+        }
+
+
+        // Help
+        if (text.includes("help") || text.includes("what can you do")) {
+
+            return "I can help you explore products, check prices, find products within your budget, and recommend items for college or everyday use. What are you looking for?";
+        }
+
+
+        // Default reply
+        return "I'd love to help you find the right product! Could you tell me your budget, preferred category, or what you need the product for?";
+    }
+
 });
