@@ -1019,3 +1019,105 @@ button {
     display: none;
 }
 
+/* Chat Header */
+
+.chatbot-header {
+    background: var(--navy);
+    color: white;
+    padding: 17px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chatbot-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.chatbot-avatar,
+.message-avatar {
+    width: 39px;
+    height: 39px;
+    border-radius: 12px;
+    background: var(--primary);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+.chatbot-brand h3 {
+    font-size: 14px;
+}
+
+.chatbot-status {
+    color: #b8d4ff;
+    font-size: 10px;
+}
+
+.chatbot-header-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.chatbot-header-actions button {
+    width: 29px;
+    height: 29px;
+    border: none;
+    border-radius: 7px;
+    background: rgba(255,255,255,0.13);
+    color: white;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.chatbot-header-actions button:hover {
+    background: rgba(255,255,255,0.25);
+}
+
+
+/* Chat Messages Area */
+
+.chatbot-messages {
+    flex: 1;
+    padding: 18px;
+    overflow-y: auto;
+    background: #f8faff;
+}
+
+.chat-date {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.chat-message {
+    display: flex;
+    gap: 9px;
+    margin-bottom: 18px;
+}
+
+.message-avatar {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    font-size: 13px;
+    border-radius: 9px;
+}
+
+.message-content {
+    max-width: 85%;
+}
+
+.message-sender {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 5px;
+}
