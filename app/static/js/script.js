@@ -197,22 +197,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // SPRINT 2 - BASIC ROMAN NEPALI SUPPORT
         const nepaliMessage = originalText
-            .replace("malai", "")
-            .replace("chahiyo", "")
-            .replace("dekhaunu", "")
-            .replace("sasto", "under")
-            .replace("mero budget", "under")
-            .replace("ho", "")
+            .replace(/\bmalai\b/g, "")
+            .replace(/\bchahiyo\b/g, "")
+            .replace(/\bdekhaunu\b/g, "")
+            .replace(/\bsasto\b/g, "cheap")
+            .replace(/\bmero budget\b/g, "under")
+            .replace(/\bho\b/g, "")
             .trim();
 
-        // Convert common Nepali product words into English
         const translatedMessage = nepaliMessage
-        .replace("jutta", "shoe")
-        .replace("kapada", "clothes")
-        .replace("bag", "backpack")
-        .replace("saman", "products");
+            .replace(/\bjutta\b/g, "shoe")
+            .replace(/\bkapada\b/g, "clothes")
+            .replace(/\bbag\b/g, "backpack")
+            .replace(/\bsaman\b/g, "products");
 
-        // Use the translated message
         const text = translatedMessage;
 
         // CONTEXT MEMORY
