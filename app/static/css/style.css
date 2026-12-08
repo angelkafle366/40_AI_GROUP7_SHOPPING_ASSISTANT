@@ -381,3 +381,119 @@ button {
 .floating-label span {
     color: var(--primary);
 }
+
+/* =========================================
+   BENEFITS SECTION
+========================================= */
+
+.benefits {
+    padding: 85px 25px;
+}
+
+.benefit-grid {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.benefit-card {
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    transition: 0.25s;
+}
+
+.benefit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+    border-color: #c7d9ff;
+}
+
+.benefit-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--light-blue);
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.benefit-card h3 {
+    font-size: 17px;
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+.benefit-card p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   HOW IT WORKS SECTION
+========================================= */
+
+.how-section {
+    background: var(--pale-blue);
+    padding: 85px 25px;
+}
+
+.how-container {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.how-content h2 {
+    font-size: 36px;
+    line-height: 1.25;
+    color: var(--navy);
+    margin-bottom: 18px;
+}
+
+.how-content p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 27px;
+}
+
+.step-item {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+}
+
+.step-number {
+    background: var(--light-blue);
+    color: var(--primary);
+    font-weight: 800;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.step-item h3 {
+    font-size: 16px;
+    color: var(--navy);
+    margin-bottom: 5px;
+}
+
+.step-item p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
