@@ -46,5 +46,39 @@
         </div>
     </header>
 
+    <!-- Main Page Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <div class="footer-brand">
+                <a href="/" class="logo footer-logo">
+                    <span class="logo-icon">K</span>
+                    <span>KINZO<span class="logo-dot">.</span></span>
+                </a>
+
+                <p>Discover smarter. Shop better.</p>
+                <p class="footer-description">
+                    Your personal AI shopping assistant.
+                </p>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 KINZO. All rights reserved.</p>
+                <p>Smart shopping, made simple.</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Main JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+    {% block scripts %}{% endblock %}
+
 </body>
 </html>
