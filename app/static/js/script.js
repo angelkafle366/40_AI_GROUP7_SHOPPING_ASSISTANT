@@ -287,4 +287,66 @@ document.addEventListener("DOMContentLoaded", function () {
         return "I'd love to help you find the right product! Could you tell me your budget, preferred category, or what you need the product for?";
     }
 
+
+    // 6. SEND CHAT MESSAGE
+
+    function sendMessage() {
+
+        if (!chatInput || !chatMessages) return;
+
+        const message = chatInput.value.trim();
+
+        if (message === "") return;
+
+        addMessage(message, "user");
+
+        chatInput.value = "";
+
+        const reply = getBotReply(message);
+
+        setTimeout(function () {
+            addMessage(reply, "bot");
+        }, 500);
+
+    }
+
+    if (sendButton) {
+        sendButton.addEventListener("click", sendMessage);
+    }
+
+    if (chatInput) {
+
+        chatInput.addEventListener("keydown", function (event) {
+
+            if (event.key === "Enter") {
+                sendMessage();
+            }
+
+        });
+
+    }
+
+
+    // 7. SUGGESTED QUESTIONS
+
+    suggestions.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            openChatbot();
+
+            if (chatInput) {
+                chatInput.value = button.textContent.trim();
+                sendMessage();
+            }
+
+        });
+
+    });
+
+
+    // 8. INITIAL PRODUCT COUNT
+
+    filterProducts();
+
 });
