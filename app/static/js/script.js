@@ -50,4 +50,28 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
+// Search products
+    if (searchInput) {
+        searchInput.addEventListener("input", filterProducts);
+    }
+
+    // Filter by category
+    categoryButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            selectedCategory = button.dataset.category;
+
+            categoryButtons.forEach(function (btn) {
+                btn.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            filterProducts();
+
+        });
+
+    });
+
 });
