@@ -195,11 +195,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const text = message.toLowerCase();
 
-        
+
         // CONTEXT MEMORY
         if (typeof window.kinzoContext === "undefined") {
             window.kinzoContext = {
                 category: "",
+                product: "",
                 budget: null
             };
         }
@@ -207,13 +208,16 @@ document.addEventListener("DOMContentLoaded", function () {
         const products = Array.from(productCards);
 
 
-        // Remember the product category
+        // Remember the exact product and its category
         if (text.includes("headphone") || text.includes("earbud")) {
             window.kinzoContext.category = "electronics";
+            window.kinzoContext.product = "headphone";
         } else if (text.includes("shoe") || text.includes("sneaker")) {
             window.kinzoContext.category = "fashion";
+            window.kinzoContext.product = "shoe";
         } else if (text.includes("backpack") || text.includes("bag")) {
             window.kinzoContext.category = "accessories";
+            window.kinzoContext.product = "backpack";
         }
 
 
@@ -238,14 +242,18 @@ document.addEventListener("DOMContentLoaded", function () {
         if (isFollowUp && window.kinzoContext.category) {
             const category = window.kinzoContext.category;
             const budget = window.kinzoContext.budget;
+            const rememberedProduct = window.kinzoContext.product;
 
             const matchingProducts = products.filter(function (card) {
                 const productCategory = card.dataset.category.toLowerCase();
                 const priceText = card.querySelector(".product-bottom strong").textContent;
                 const price = Number(priceText.replace(/[^\d]/g, ""));
 
+                const productName = card.querySelector("h3").textContent.toLowerCase();
+
                 return productCategory === category &&
-                    (budget === null || price <= budget);
+                (budget === null || price <= budget) &&
+                (!rememberedProduct || productName.includes(rememberedProduct));
             });
 
             if (matchingProducts.length > 0) {
