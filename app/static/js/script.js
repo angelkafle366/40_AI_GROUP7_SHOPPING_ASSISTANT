@@ -96,5 +96,32 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
     });
- 
+    
+   // 3. CHATBOT BUTTON
+
+    const storeChatButton = document.getElementById("open-chat-store");
+
+    if (storeChatButton) {
+
+        storeChatButton.addEventListener("click", function (event) {
+
+            event.preventDefault();
+
+            const chatbot = document.getElementById("kinzo-chatbot");
+
+            if (chatbot) {
+                chatbot.classList.add("chatbot-open");
+            } else {
+                alert("KINZO AI chatbot will be available here soon!");
+            }
+
+        });
+
+    }
+
+
+    // 4. INITIAL PRODUCT COUNT
+
+    filterProducts();
+
 });
