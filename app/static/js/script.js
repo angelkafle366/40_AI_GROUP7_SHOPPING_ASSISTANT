@@ -195,6 +195,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const text = message.toLowerCase();
 
+        // CONTEXT MEMORY
+        if (typeof window.kinzoContext === "undefined") {
+            window.kinzoContext = {
+                category: "",
+                budget: null
+            };
+        }
+
         const products = Array.from(productCards);
 
         // Search for products under a budget
