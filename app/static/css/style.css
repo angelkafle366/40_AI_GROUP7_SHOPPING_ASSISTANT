@@ -1121,3 +1121,103 @@ button {
     color: var(--navy);
     margin-bottom: 5px;
 }
+.message-bubble {
+    padding: 12px 14px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 3px 13px 13px 13px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--text);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.message-time {
+    display: block;
+    color: #94a3b8;
+    font-size: 9px;
+    margin-top: 5px;
+}
+
+
+/* User Messages */
+
+.user-message {
+    justify-content: flex-end;
+}
+
+.user-message .message-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.user-message .message-bubble {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 13px 3px 13px 13px;
+}
+
+
+/* Suggested Questions */
+
+.suggested-questions {
+    margin-left: 39px;
+    margin-bottom: 15px;
+}
+
+.suggested-questions p {
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 9px;
+    font-weight: 600;
+}
+
+.suggestion-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: white;
+    border: 1px solid #cbdcfb;
+    color: var(--primary);
+    padding: 9px 11px;
+    border-radius: 8px;
+    font-size: 10px;
+    margin-bottom: 7px;
+    transition: 0.2s;
+}
+
+.suggestion-btn:hover {
+    background: var(--light-blue);
+    border-color: var(--primary);
+}
+
+
+/* Chat Input */
+
+.chatbot-input-area {
+    padding: 13px;
+    background: white;
+    border-top: 1px solid var(--border);
+}
+
+.chatbot-input-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 5px 6px 5px 12px;
+}
+
+.chatbot-input-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 9px 0;
+    font-size: 11px;
+    color: var(--text);
+}
