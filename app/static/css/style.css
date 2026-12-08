@@ -742,3 +742,48 @@ button {
     box-shadow: var(--shadow);
 }
 
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+    background: var(--navy);
+    color: white;
+    padding: 45px 25px 20px;
+}
+
+.footer-container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+.footer-logo {
+    color: white;
+    width: fit-content;
+}
+
+.footer-logo .logo-icon {
+    background: var(--primary);
+}
+
+.footer-brand > p {
+    color: #c3d1e5;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.footer-description {
+    margin-top: 4px !important;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 20px;
+    margin-top: 35px;
+    color: #a9bad2;
+    font-size: 11px;
+}
+
