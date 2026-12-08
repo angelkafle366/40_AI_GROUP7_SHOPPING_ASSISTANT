@@ -193,8 +193,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function getBotReply(message) {
 
-        const text = message.toLowerCase();
+        const originalText = message.toLowerCase();
 
+        // SPRINT 2 - BASIC ROMAN NEPALI SUPPORT
+        const nepaliMessage = originalText
+            .replace("malai", "")
+            .replace("chahiyo", "")
+            .replace("dekhaunu", "")
+            .replace("sasto", "under")
+            .replace("mero budget", "under")
+            .replace("ho", "")
+            .trim();
+
+        // Convert common Nepali product words into English
+        const translatedMessage = nepaliMessage
+        .replace("jutta", "shoe")
+        .replace("kapada", "clothes")
+        .replace("bag", "backpack")
+        .replace("saman", "products");
+
+        // Use the translated message
+        const text = translatedMessage;
 
         // CONTEXT MEMORY
         if (typeof window.kinzoContext === "undefined") {
