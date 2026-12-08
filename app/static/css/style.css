@@ -555,3 +555,61 @@ button {
     margin-bottom: 25px;
 }
 
+/* =========================================
+   HOMEPAGE CALL TO ACTION
+========================================= */
+
+.cta-section {
+    padding: 80px 25px;
+    text-align: center;
+}
+
+.cta-content h2 {
+    color: var(--navy);
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.cta-content p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.cta-btn {
+    background: var(--navy);
+    color: white;
+}
+
+.cta-btn:hover {
+    background: var(--primary);
+}
+
+
+/* =========================================
+   STORE HERO
+========================================= */
+
+.store-hero {
+    background: linear-gradient(120deg, #edf4ff, #f7faff);
+    padding: 65px 25px;
+    text-align: center;
+}
+
+.store-hero-content {
+    max-width: 700px;
+    margin: auto;
+}
+
+.store-hero h1 {
+    color: var(--navy);
+    font-size: clamp(34px, 5vw, 48px);
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.store-hero p {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
