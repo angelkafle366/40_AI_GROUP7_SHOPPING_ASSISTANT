@@ -1221,3 +1221,79 @@ button {
     font-size: 11px;
     color: var(--text);
 }
+.chatbot-input-box button {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.chatbot-input-box button:hover {
+    background: var(--primary-dark);
+}
+
+.chatbot-disclaimer {
+    color: #94a3b8;
+    font-size: 9px;
+    text-align: center;
+    margin-top: 9px;
+}
+
+
+/* Typing Indicator */
+
+.typing-indicator {
+    display: flex;
+    gap: 4px;
+    padding: 12px;
+}
+
+.typing-indicator span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #94a3b8;
+    animation: typing 1s infinite alternate;
+}
+
+.typing-indicator span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes typing {
+    from {
+        opacity: 0.3;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(-4px);
+    }
+}
+
+
+/* Mobile Chatbot */
+
+@media (max-width: 480px) {
+
+    .chatbot-window {
+        width: calc(100% - 20px);
+        height: calc(100vh - 110px);
+        right: 10px;
+        bottom: 85px;
+        max-height: none;
+    }
+
+    .chat-toggle {
+        right: 15px;
+        bottom: 15px;
+    }
+}
